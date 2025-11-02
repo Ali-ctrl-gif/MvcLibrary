@@ -1,0 +1,33 @@
+﻿@model List<MvcLibrary.Models.Member>
+
+<h2>👤 لیست اعضا</h2>
+
+<a asp-action="Add" class="btn btn-success mb-3">➕ افزودن عضو جدید</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>شناسه</th>
+            <th>نام</th>
+            @* <th>ایمیل</th> *@
+            <th>تاریخ عضویت</th>
+            <th>جریمه</th>
+            @* <th>عملیات</th> *@
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var member in Model)
+        {
+            <tr>
+                <td>@member.Id</td>
+                <td>@member.FullName</td>
+                <td>@member.JoinDate.ToShortDateString()</td>
+                <td>@member.FineAmount تومان</td>
+                <td>
+                    @* <a asp-action="Edit" asp-route-id="@member.Id" class="btn btn-warning btn-sm">ویرایش</a> *@
+                    @* <a asp-action="Delete" asp-route-id="@member.Id" class="btn btn-danger btn-sm">حذف</a> *@
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

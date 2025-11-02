@@ -1,0 +1,10 @@
+﻿@model MvcLibrary.Models.Book
+
+<h2>حذف کتاب</h2>
+<p>آیا از حذف کتاب <strong>@Model.Title</strong> مطمئن هستید؟</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">بله، حذف شود</button>
+    <a asp-action="Index" class="btn btn-secondary">انصراف</a>
+</form>

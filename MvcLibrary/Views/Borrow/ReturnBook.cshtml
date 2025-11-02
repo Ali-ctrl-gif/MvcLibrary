@@ -1,0 +1,10 @@
+﻿@model MvcLibrary.Models.Borrow
+
+<h2>📦 بازگرداندن کتاب</h2>
+<p>آیا کتاب <strong>@Model.BookTitle</strong> توسط <strong>@Model.MemberName</strong> بازگردانده شده است؟</p>
+
+<form asp-action="ReturnBook" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-success">بله، بازگردانده شد</button>
+    <a asp-action="Index" class="btn btn-secondary">انصراف</a>
+</form>

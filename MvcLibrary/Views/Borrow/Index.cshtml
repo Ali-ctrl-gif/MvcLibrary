@@ -1,0 +1,38 @@
+﻿@model List<MvcLibrary.Models.Borrow>
+
+<h2>📚 لیست امانت‌ها</h2>
+
+<a asp-action="BorrowBook" class="btn btn-success mb-3">➕ امانت جدید</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>کتاب</th>
+            <th>عضو</th>
+            <th>تاریخ امانت</th>
+            <th>تاریخ بازگشت</th>
+            <th>وضعیت</th>
+            <th>عملیات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var b in Model)
+        {
+            <tr>
+                <td>@b.BookTitle</td>
+                <td>@b.MemberName</td>
+                <td>@b.BorrowDate.ToShortDateString()</td>
+                @* <td>@b.ReturnDate.ToShortDateString()</td> *@
+                <td>@b.BorrowDate.AddDays(10).ToShortDateString()</td>
+                @* <td>@b.ReturnDate.ToShortDateString()</td> *@
+                <td>@(b.IsReturned ? "برگشت داده شده" : "در امانت")</td>
+                <td>
+                    @if (!b.IsReturned)
+                    {
+                        <a asp-action="ReturnBook" asp-route-id="@b.Id" class="btn btn-warning btn-sm">بازگرداندن</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

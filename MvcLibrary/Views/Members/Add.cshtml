@@ -1,0 +1,11 @@
+﻿@model MvcLibrary.Models.Member
+
+<h2>➕ افزودن عضو جدید</h2>
+
+<form asp-action="Add" method="post">
+    <div class="form-group">
+        <label>نام کامل</label>
+        <input asp-for="FullName" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-success mt-3">ذخیره</button>
+</form>

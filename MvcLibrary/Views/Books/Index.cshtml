@@ -1,0 +1,33 @@
+﻿@model List<MvcLibrary.Models.Book>
+
+<h2>📚 لیست کتاب‌ها</h2>
+
+<a asp-action="Add" class="btn btn-success mb-3">➕ افزودن کتاب جدید</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>عنوان</th>
+            <th>ژانر</th>
+            <th>سال</th>
+            <th>وضعیت</th>
+            <th>عملیات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Genre</td>
+                <td>@book.Year</td>
+                <td>@(book.IsAvailable ? "موجود" : "امانت داده شده")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@book.Id" class="btn btn-info btn-sm">جزئیات</a>
+                    <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-warning btn-sm">ویرایش</a>
+                    <a asp-action="Delete" asp-route-id="@book.Id" class="btn btn-danger btn-sm">حذف</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,12 @@
+﻿@model MvcLibrary.Models.Book
+
+<h2>جزئیات کتاب</h2>
+
+<ul class="list-group">
+    <li class="list-group-item">عنوان: @Model.Title</li>
+    <li class="list-group-item">ژانر: @Model.Genre</li>
+    <li class="list-group-item">Year  :@Model.Year </li>
+    <li class="list-group-item">Status: @(Model.IsAvailable ? "موجود" : "در امانت")</li>
+</ul>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">بازگشت</a>
